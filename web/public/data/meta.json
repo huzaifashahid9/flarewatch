@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T11:34:21.015470+00:00",
+  "generated_at": "2026-12-01T19:15:24.971309+00:00",
   "sources": [
     "nasa-firms",
     "worldpop",
@@ -11,7 +11,7 @@
     "VIIRS_NOAA21_NRT"
   ],
   "calibration": "john-zink-2026",
-  "site_count": 105,
+  "site_count": 104,
   "notes": [],
   "totals": {
     "sites_with_volume": 34,
@@ -60,7 +60,6 @@
     ]
   },
   "observed_months": [
-    "2025-11",
     "2025-12",
     "2026-01",
     "2026-02",
@@ -161,13 +160,6 @@
       "known_flares": 4,
       "mmscfd": 0.4,
       "value_usd_per_yr": 2707185
-    },
-    {
-      "name": "Gilgit-Baltistan",
-      "sites": 1,
-      "known_flares": 0,
-      "mmscfd": 0.0,
-      "value_usd_per_yr": 0
     },
     {
       "name": "Islamabad",
