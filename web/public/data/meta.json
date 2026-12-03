@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T19:15:24.971309+00:00",
+  "generated_at": "2026-12-03T00:27:35.514576+00:00",
   "sources": [
     "nasa-firms",
     "worldpop",
@@ -162,14 +162,14 @@
       "value_usd_per_yr": 2707185
     },
     {
-      "name": "Islamabad",
+      "name": "Azad Kashmir",
       "sites": 1,
       "known_flares": 0,
       "mmscfd": 0.0,
       "value_usd_per_yr": 0
     },
     {
-      "name": "Azad Kashmir",
+      "name": "Islamabad",
       "sites": 1,
       "known_flares": 0,
       "mmscfd": 0.0,
