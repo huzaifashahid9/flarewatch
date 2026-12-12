@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T18:10:09.774050+00:00",
+  "generated_at": "2026-12-12T16:54:05.739105+00:00",
   "sources": [
     "nasa-firms",
     "worldpop",
@@ -11,7 +11,7 @@
     "VIIRS_NOAA21_NRT"
   ],
   "calibration": "john-zink-2026",
-  "site_count": 104,
+  "site_count": 102,
   "notes": [],
   "totals": {
     "sites_with_volume": 34,
@@ -142,7 +142,7 @@
     },
     {
       "name": "Khyber Pakhtunkhwa",
-      "sites": 21,
+      "sites": 20,
       "known_flares": 7,
       "mmscfd": 3.03,
       "value_usd_per_yr": 20330464
@@ -160,13 +160,6 @@
       "known_flares": 4,
       "mmscfd": 0.4,
       "value_usd_per_yr": 2707185
-    },
-    {
-      "name": "Azad Kashmir",
-      "sites": 1,
-      "known_flares": 0,
-      "mmscfd": 0.0,
-      "value_usd_per_yr": 0
     },
     {
       "name": "Islamabad",
