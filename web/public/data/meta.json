@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T09:49:04.716523+00:00",
+  "generated_at": "2026-12-28T21:37:52.835746+00:00",
   "sources": [
     "nasa-firms",
     "worldpop",
@@ -11,39 +11,39 @@
     "VIIRS_NOAA21_NRT"
   ],
   "calibration": "john-zink-2026",
-  "site_count": 100,
+  "site_count": 111,
   "notes": [],
   "totals": {
-    "sites_with_volume": 33,
+    "sites_with_volume": 34,
     "bcm_per_yr": {
-      "low": 0.0866,
-      "mid": 0.0941,
-      "high": 0.1214
+      "low": 0.0867,
+      "mid": 0.0942,
+      "high": 0.1216
     },
     "mmscfd": {
       "low": 8.4,
       "mid": 9.1,
-      "high": 11.7
+      "high": 11.8
     },
     "co2e_t_per_yr": {
-      "low": 222552.0,
-      "mid": 241905.0,
-      "high": 312057.0
+      "low": 222802.0,
+      "mid": 242176.0,
+      "high": 312407.0
     },
     "co2e_t_per_yr_at_observed_dre": {
-      "low": 298339.0,
-      "mid": 324281.0,
-      "high": 418323.0
+      "low": 298674.0,
+      "mid": 324645.0,
+      "high": 418792.0
     },
     "power_mw": {
-      "low": 39.5,
+      "low": 39.6,
       "mid": 43.0,
-      "high": 55.4
+      "high": 55.5
     },
     "value_usd_per_yr": {
-      "low": 56269367.0,
-      "mid": 61162355.0,
-      "high": 78899438.0
+      "low": 56332505.0,
+      "mid": 61230984.0,
+      "high": 78987969.0
     },
     "lng_cargoes_per_yr": {
       "low": 0.9,
@@ -51,9 +51,9 @@
       "high": 1.26
     },
     "homes_powered": {
-      "low": 144327.0,
-      "mid": 156877.0,
-      "high": 202371.0
+      "low": 144489.0,
+      "mid": 157053.0,
+      "high": 202599.0
     },
     "methods": [
       "baseline"
@@ -71,7 +71,8 @@
     "2026-08",
     "2026-09",
     "2026-10",
-    "2026-11"
+    "2026-11",
+    "2026-12"
   ],
   "national_trend": [
     {
@@ -135,28 +136,28 @@
   "provinces": [
     {
       "name": "Sindh",
-      "sites": 30,
-      "known_flares": 17,
-      "mmscfd": 4.3,
-      "value_usd_per_yr": 28910094
+      "sites": 35,
+      "known_flares": 18,
+      "mmscfd": 4.31,
+      "value_usd_per_yr": 28978722
     },
     {
       "name": "Khyber Pakhtunkhwa",
-      "sites": 20,
+      "sites": 22,
       "known_flares": 7,
       "mmscfd": 3.03,
       "value_usd_per_yr": 20330464
     },
     {
       "name": "Punjab",
-      "sites": 41,
+      "sites": 44,
       "known_flares": 5,
       "mmscfd": 1.37,
       "value_usd_per_yr": 9214617
     },
     {
       "name": "Balochistan",
-      "sites": 8,
+      "sites": 9,
       "known_flares": 4,
       "mmscfd": 0.4,
       "value_usd_per_yr": 2707185
