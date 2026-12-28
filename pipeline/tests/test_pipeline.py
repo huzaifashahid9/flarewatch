@@ -1,7 +1,8 @@
 """Tests run on synthetic fixtures only (tests/fixtures), never real data."""
 
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from types import SimpleNamespace
 
 import pandas as pd
 import pytest
@@ -372,3 +373,31 @@ def test_briefing_facts_and_schedule():
     assert briefing.due({}, now)
     assert not briefing.due({"at": (now - timedelta(days=2)).isoformat()}, now)
     assert briefing.due({"at": (now - timedelta(days=7)).isoformat()}, now)
+
+
+def test_default_run_keeps_last_nights_passes(tmp_path, monkeypatch):
+    """FIRMS counts "1 day" as the current UTC date. Pakistan's night passes are
+    at 20:00-22:30 UTC, so a morning run must also ask for yesterday."""
+    today = datetime.now(timezone.utc).date()
+
+    class MorningFirms:
+        def get(self, url, timeout):
+            days = int(url.rsplit("/", 1)[1])
+            rows = ["latitude,longitude,acq_date,acq_time,satellite,confidence,frp,daynight"]
+            for back in range(days):
+                day = today - timedelta(days=back)
+                if back > 0:  # tonight's pass has not happened yet
+                    rows.append(f"28.02,69.71,{day},2130,N21,n,2.5,N")
+            return SimpleNamespace(status_code=200, text="\n".join(rows))
+
+    monkeypatch.setenv("FIRMS_MAP_KEY", "KEY")
+    monkeypatch.setattr(firms.requests, "Session", MorningFirms)
+    monkeypatch.setattr(run.osm, "load_or_fetch", lambda path: [])
+    monkeypatch.setattr(run.worldpop, "load", lambda path: None)
+    monkeypatch.setattr(run.nightfire, "enabled", lambda: False)
+    saved = tmp_path / "detections.csv"
+    run.main(["--out", str(tmp_path / "out"), "--archive", str(saved),
+              "--day-archive", str(tmp_path / "day.csv"),
+              "--worldbank", str(tmp_path / "none.xlsx")])
+    nights = {d.observed_at.date() for d in run.archive.load(saved)}
+    assert today - timedelta(days=1) in nights

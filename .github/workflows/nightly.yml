@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
     inputs:
       days:
-        description: "Days of FIRMS data to fetch (1-5)"
-        default: "1"
+        description: "Days of FIRMS data to fetch (1-5). 1 is only today in UTC and misses last night."
+        default: "3"
       backfill_days:
         description: "Also load this many past days from the FIRMS archive (0 = off, 365 = one year)"
         default: "0"
@@ -49,7 +49,7 @@ jobs:
           FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
         run: >-
           python -m flarewatch.run
-          --days "${{ github.event.inputs.days || '1' }}"
+          --days "${{ github.event.inputs.days || '3' }}"
           --backfill-days "${{ github.event.inputs.backfill_days || '0' }}"
       - name: Email new flare alerts
         working-directory: pipeline

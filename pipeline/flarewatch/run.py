@@ -1,7 +1,7 @@
 """Nightly pipeline entry point: fetch, cluster, filter, estimate, export.
 
 Usage:
-    FIRMS_MAP_KEY=... python -m flarewatch.run --days 1 --out ../data/static
+    FIRMS_MAP_KEY=... python -m flarewatch.run --days 3 --out ../data/static
 """
 
 from __future__ import annotations
@@ -26,6 +26,11 @@ from .sources import firms, nightfire, osm, worldbank
 from .sources.base import BaselineFlare, Detection, SourceNotConfigured
 
 BASELINE_MATCH_RADIUS_M = 1000.0
+# FIRMS counts days back from the current UTC date, so 1 means "today so far".
+# Pakistan's night passes are at 20:00-22:30 UTC, after the job has run, so
+# they only ever show up as yesterday. The third day covers a missed run;
+# archive.merge drops the repeats.
+DEFAULT_FETCH_DAYS = 3
 
 
 def latest_baseline(flares: Sequence[BaselineFlare]) -> Dict[Tuple[float, float], BaselineFlare]:
@@ -392,7 +397,7 @@ def write_outputs(sites: List[dict], out_dir: Path, sources_used: List[str],
 
 def main(argv: Optional[List[str]] = None) -> int:
     p = argparse.ArgumentParser()
-    p.add_argument("--days", type=int, default=1)
+    p.add_argument("--days", type=int, default=DEFAULT_FETCH_DAYS)
     p.add_argument("--out", type=Path, default=Path("../web/public/data"))
     p.add_argument("--worldbank", type=Path, default=Path("../data/raw/worldbank_flares.xlsx"))
     p.add_argument("--archive", type=Path, default=Path("../data/archive/detections.csv"))
